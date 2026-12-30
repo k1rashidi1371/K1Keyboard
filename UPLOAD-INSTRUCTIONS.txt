@@ -1,0 +1,14 @@
+K1Keyboard - complete Android project
+
+This ZIP contains the complete directory structure. Do not upload individual files from inside app/ to the repository root.
+
+Project structure:
+- .github/workflows/android.yml
+- app/build.gradle
+- app/src/main/...
+- build.gradle
+- settings.gradle
+- gradle.properties
+- web-source/ (original web project)
+
+Important: GitHub's web upload page may flatten folder uploads. The project must retain the paths shown above for Gradle and GitHub Actions to work.
