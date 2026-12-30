@@ -1,0 +1,1 @@
+K1Keyboard Android IME project. Open Actions and run Build K1Keyboard APK after upload. APK artifact is downloadable from workflow run.
