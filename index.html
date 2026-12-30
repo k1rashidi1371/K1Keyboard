@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14243b">
+<title>کیبورد فارسی–کوردی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="phone" aria-label="کیبورد فارسی و کوردی">
+
+  <header class="app-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⌨</span>
+      <span class="brand-text">
+        <strong>کیبورد فارسی–کوردی</strong>
+        <small>فارسی، کوردی سۆرانی و ئینگلیزی</small>
+      </span>
+    </div>
+    <span class="layout-chip" id="layoutChip">فارسی / کوردی</span>
+  </header>
+
+  <section class="editor">
+    <label class="sr-only" for="ta">کادر نوشتن</label>
+    <textarea id="ta" dir="auto" rows="3" spellcheck="false"
+      placeholder="اینجا بنویس… (با کیبورد فیزیکی هم می‌شود تایپ کرد)"></textarea>
+    <div class="editor-bar">
+      <button type="button" class="ghost-btn" data-act="copy">کپی متن</button>
+      <button type="button" class="ghost-btn" data-act="paste">چسباندن</button>
+      <button type="button" class="ghost-btn" data-act="clear">پاک کردن</button>
+      <span class="editor-count" id="charCount">۰ نویسه</span>
+    </div>
+  </section>
+
+  <section class="keyboard" id="kb" aria-label="صفحه‌کلید">
+    <div class="emoji-strip" id="emojiStrip" aria-label="ایموجی‌های سریع"></div>
+
+    <div class="suggest-bar">
+      <div class="suggestions" id="suggestions" aria-label="پیشنهاد واژه"></div>
+      <button type="button" class="tool-btn" id="clipBtn" aria-label="کلیپ‌بورد" title="کلیپ‌بورد">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M19 4h-3.2a3 3 0 0 0-5.6 0H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-5 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1Zm4 15H7V6h1.2v1.5h7.6V6H18Z"/></svg>
+      </button>
+    </div>
+
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<section class="guide" aria-label="راهنمای کیبورد">
+  <h2>چند نکته‌ی کوچک</h2>
+  <ul>
+    <li><b>حرف‌های کوردی با نگه‌داشتن:</b> و ← ۆ و ؤ · ی ← ێ و ئ · ر ← ڕ · ل ← ڵ · ف ← ڤ · ه ← ھ و ە · ک ← ك · ا ← آ</li>
+    <li><b>همزه‌ی جدا:</b> کلید «ء» در ردیف پایین؛ «ؤ» و «ئ» هم روی همان کلید و روی و/ی هستند.</li>
+    <li><b>نیم‌فاصله:</b> انگشت را روی «فاصله» نگه دار تا ZWNJ درج شود (برای ان‌شاءالله).</li>
+    <li><b># و _ و ،</b> در هر سه صفحه‌ی فارسی، انگلیسی و نمادها در دسترس‌اند.</li>
+    <li><b>⌫</b> را نگه دار تا کل کلمه پاک شود؛ روی پیشنهادها نگه دار تا در واژه‌نامه‌ی شخصی ذخیره شود.</li>
+    <li><b>کلیپ‌بورد:</b> آیکن کلیپ‌بورد بالای کلیدها؛ هر متن کپی‌شده خودکار همان‌جا ذخیره می‌شود.</li>
+  </ul>
+</section>
+
+<!-- کلیپ‌بورد -->
+<div class="sheet-backdrop" id="clipBackdrop" hidden></div>
+<aside class="clip-sheet" id="clipPanel" hidden aria-label="کلیپ‌بورد">
+  <header class="clip-head">
+    <h2>کلیپ‌بورد</h2>
+    <div class="clip-head-actions">
+      <button type="button" class="ghost-btn" id="clipAddFromBox">افزودن از کادر متن</button>
+      <button type="button" class="ghost-btn ghost-btn--danger" id="clipClearAll">پاک کردن همه</button>
+      <button type="button" class="tool-btn" id="clipClose" aria-label="بستن">✕</button>
+    </div>
+  </header>
+  <p class="clip-hint">هر متنی که با «کپی متن» یا Ctrl+C کپی کنی، خودش این‌جا ذخیره می‌شود. روی هر مورد بزن تا در کادر نوشتن چسبانده شود.</p>
+  <ul class="clip-list" id="clipList"></ul>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

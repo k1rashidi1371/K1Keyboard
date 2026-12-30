@@ -1,0 +1,410 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --page: #dfe4ec;
+  --kb: #e6e9ee;
+  --key: #ffffff;
+  --key-fn: #d5dbe5;
+  --key-down: #c2cbd9;
+  --ink: #18202e;
+  --muted: #5a6678;
+  --line: #c9d2df;
+  --navy: #14243b;
+  --accent: #1a73e8;
+  --accent-soft: #e4eefc;
+  --radius-key: 9px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  padding: 22px 12px 40px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; color: inherit; cursor: pointer; }
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+textarea:focus-visible {
+  outline: none;
+  border-color: #9fc2f2;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- قالب گوشی ---------- */
+.phone {
+  position: relative;
+  max-width: 424px;
+  margin: 0 auto;
+  background: var(--kb);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 46px -26px rgba(18, 36, 66, 0.55), 0 2px 0 #fff inset;
+}
+
+/* ---------- سربرگ ---------- */
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--navy);
+  color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  background: #22385a;
+  font-size: 17px;
+  line-height: 1;
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-text strong { font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.brand-text small { font-size: 11px; color: #9db2cf; line-height: 1.5; }
+.layout-chip {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #22385a;
+  color: #cfe0f8;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* ---------- کادر نوشتن ---------- */
+.editor { padding: 10px 10px 6px; background: var(--kb); }
+.editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.9 "Vazirmatn", sans-serif;
+  resize: vertical;
+  outline-offset: -1px;
+}
+.editor textarea::placeholder { color: #8a95a6; }
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px 2px;
+}
+.ghost-btn {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  color: #2c3a4f;
+  line-height: 1.7;
+}
+.ghost-btn:hover { background: #f3f6fb; }
+.ghost-btn--danger { color: #a8261b; border-color: #ecc6c2; }
+.editor-count { margin-inline-start: auto; font-size: 11px; color: var(--muted); }
+
+/* ---------- نوار ایموجی ---------- */
+.emoji-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px 3px;
+}
+.emoji-strip button {
+  flex: 1 1 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 19px;
+  line-height: 1.5;
+  padding: 2px 0;
+}
+.emoji-strip button:hover { background: #d9dfe8; }
+
+/* ---------- نوار پیشنهاد ---------- */
+.suggest-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 4px 8px 5px;
+}
+.suggestions {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.chip {
+  flex: 0 1 auto;
+  max-width: 34%;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(28, 40, 60, 0.16);
+  touch-action: none;
+}
+.chip:active { background: var(--accent-soft); }
+.tool-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #33415a;
+  font-size: 16px;
+}
+.tool-btn:hover { background: #dae0e9; }
+
+/* ---------- کلیدها ---------- */
+.rows { padding: 0 5px 8px; direction: ltr; }
+.kb-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+  direction: ltr;
+}
+.kb-row:last-child { margin-bottom: 0; }
+.kb-row--pad { padding-inline: 12px; }
+
+.key {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-key);
+  background: var(--key);
+  color: var(--ink);
+  font: 500 20px/1 "Vazirmatn", "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 0 rgba(24, 38, 62, 0.26);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: background 0.06s linear;
+}
+.key.is-down { background: var(--key-down); }
+.key--fn {
+  background: var(--key-fn);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2f3c52;
+}
+.key--fn.is-down { background: #b9c3d3; }
+.key--wide { flex-grow: 1.35; }
+.key--space {
+  flex-grow: 4;
+  background: var(--key);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #3f4c61;
+}
+.key--space.is-down { background: var(--key-down); }
+.key--enter {
+  flex-grow: 1.25;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(10, 50, 110, 0.4);
+}
+.key--enter.is-down { background: #0f5bc4; }
+.key--enter svg { display: block; }
+.key--shift.is-active { background: var(--accent); color: #fff; }
+.key--shift svg { display: block; }
+
+/* ---------- پاپ‌آپ حرف‌های جایگزین ---------- */
+.popup {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 26, 46, 0.3), 0 0 0 1px rgba(20, 36, 60, 0.06);
+}
+.popup-item {
+  width: 40px;
+  height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 20px/1 "Vazirmatn", sans-serif;
+}
+.popup-item.is-active { background: var(--accent-soft); color: #0f4fa8; }
+
+/* ---------- توست ---------- */
+.toast {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 14px;
+  width: max-content;
+  max-width: 88%;
+  margin: 0 auto;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(18, 30, 50, 0.92);
+  color: #fff;
+  font-size: 12.5px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 40;
+}
+.toast.is-on { opacity: 1; transform: translateY(0); }
+
+/* ---------- کلیپ‌بورد ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(14, 24, 40, 0.42);
+}
+.clip-sheet {
+  position: fixed;
+  z-index: 75;
+  inset-inline: 0;
+  bottom: 0;
+  left: 0; right: 0;
+  max-width: 424px;
+  margin: 0 auto;
+  max-height: 74vh;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 16px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  box-shadow: 0 -14px 34px rgba(15, 26, 46, 0.3);
+}
+.clip-sheet[hidden], .sheet-backdrop[hidden] { display: none; }
+.clip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.clip-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.clip-head-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.clip-hint { margin: 0; font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+.clip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.clip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafd;
+}
+.clip-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: start;
+  font: 400 13.5px/1.8 "Vazirmatn", sans-serif;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.clip-text:hover { color: var(--accent); }
+.clip-actions { display: flex; flex: none; gap: 4px; }
+.clip-act {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11px;
+  padding: 3px 8px;
+  line-height: 1.7;
+  color: #2c3a4f;
+}
+.clip-act:hover { background: #eef3fb; }
+.clip-act--del { color: #a8261b; border-color: #ecc6c2; }
+.clip-empty { padding: 18px 6px; text-align: center; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 430px) {
+  body { padding: 10px 6px 24px; }
+  .phone { border-radius: 20px; }
+  .key { height: 44px; font-size: 19px; }
+  .key--fn { font-size: 12.5px; }
+  .brand-text small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- راهنما ---------- */
+.guide {
+  max-width: 424px;
+  margin: 18px auto 0;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f4f7fb;
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: #36445c;
+}
+.guide h2 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+.guide ul { margin: 0; padding-inline-start: 18px; }
+.guide li { margin-bottom: 3px; }
+.guide b { color: #16243a; font-weight: 700; }
+.key--hamza { font-size: 25px; }
